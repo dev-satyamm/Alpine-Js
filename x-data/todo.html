@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rainbow To-Do List</title>
+    <link rel="stylesheet" href="style.css">
+     <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+
+</head>
+<body>
+    <div class="todo-container" x-data="{ appName:'✅ Rainbow To-Do List ✅'}">
+        <h1 x-text="appName"></h1>
+        <div x-data="Objs">
+        <div class="task-input-area">
+            <input type="text" id="taskInput" x-model="newTask" placeholder="Add a new rainbow task...">
+            <button id="addTaskBtn" x-on:click="addTask()">Add Task</button>
+        </div>
+
+        <div id="taskList" x-ref="tasks" class="task-list">
+            <template x-if="Object.keys(tasks).length > 0">
+                <div class="inner">
+                    <ul id="taskList" class="task-list">
+                        <template x-for="(task, index) in tasks" :key="index">
+                            <li class="task-item completed">
+                                 <span class="task-content" x-text="task"></span> 
+                                <div class="task-actions"> <button  x-on:click="removeTask(index)"> * </button> </div>
+                            </li>
+                        </template>
+                    </ul>
+                </div>
+            </template>
+        </div>
+        </div>
+    </div>
+
+
+    <script>
+        document.addEventListener('alpine:init', ()=> {
+            Alpine.data('Objs', ()=> {
+                return {
+                    tasks: [],
+                    newTask: '',
+                    addTask () {
+                        
+                        if (this.newTask.trim() !== '') {
+                            this.tasks.push(this.newTask)   
+                            this.newTask = ''     
+                        }
+                    },
+                    removeTask(id) {
+                        console.log(id);
+                        if(id != '' ){
+                            this.tasks.splice(id, 1)
+                        }
+                    }
+                }
+            })
+        })
+    </script>
+
+</body>
+</html>

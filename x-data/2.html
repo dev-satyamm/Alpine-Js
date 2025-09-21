@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+
+</head>
+
+<body>
+    <!-- 3. Using Alpine.data() -->
+   <div x-data="componetData()">
+    <template x-if="status">
+        <div :class="className">
+            <p x-text="message"></p>
+            <ul :class="className">
+                <template x-for="item in names" :key="item">
+                    <li x-text="item"></li>
+                </template>
+            </ul>
+        </div>
+    </template>
+</div>
+
+
+    <script>
+        document.addEventListener('alpine:init', () => {
+            Alpine.data('componetData', () => {
+                return {
+                    names: ['ram', 'shyam', 'mohan'],
+                    className: "Parent",
+                    message: "this is message from Alpine data function",
+                    status: true
+                }
+            })
+        })
+    </script>
+
+</body>
+
+</html>

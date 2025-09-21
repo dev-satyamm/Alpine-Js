@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+
+</head>
+<body>
+  <!-- way to right x-data directive -->
+   <div x-data></div> 
+   <div x-data="{}"></div>
+   <div x-data="{name='satyam'}"></div>
+   <div x-data="{names:['Ram', 'shyam', 'Mohan']}"></div>
+   <div x-data="{age:24}"></div>
+   <div x-data="{isActive:true}"></div>
+   <div x-data="{open:false , toggle() {this.open =! this.open}}"></div>
+    <div x-data="{open:false , toggle() {this.open =! this.open} , get open() {return this.open}}"></div>
+    <!-- Nested X-data directive -->
+
+    <div x-data="{rootClass:main}">
+        <div x-data="{parentClass:container}">
+            <div x-data={childClass:subchild}></div>
+        </div>
+    </div>
+
+
+    <div x-data="data()">
+        <div x-text="message"></div>
+    </div>
+
+    <script>
+        function data(){
+            return {
+                message: "this is message form data function"
+            }
+        }
+    </script>
+
+</body>
+
+</html>

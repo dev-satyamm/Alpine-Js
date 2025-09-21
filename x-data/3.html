@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+
+</head>
+
+<body>
+    <!-- Using Window Object -->
+    <script>
+        window.sharedState = {
+            status: true,
+            message: "Shared global state",
+            names: ['ram', 'shyam', 'Mohah'],
+            className: 'parent',
+            openModal : (obj) =>{
+                alert(`Hello form window sharedState ` + obj)
+            }
+        }
+    </script>
+
+    <div x-data="sharedState">
+        <template x-if="status">
+            <div :class="className">
+                <ul>
+                    <template x-for="name in names" :key="name">
+                        <li><button x-on:click="openModal(name)"> <span x-text="name"></span> </button></li>
+                    </template>
+                </ul>
+            </div>
+        </template>
+    </div>
+</body>
+
+</html>
